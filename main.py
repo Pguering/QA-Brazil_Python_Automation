@@ -43,9 +43,10 @@ class TestUrbanRoutes:
         pass
 
     def test_order_2_ice_creams(self):
-        # Adicionar em S8
-        print("Função para pedir 2 sorvetes")
-        pass
+        # Repete o pedido duas vezes, uma para cada sorvete
+        for i in range(2):
+            # Adicionar em S8
+            pass
 
     def test_car_search_model_appears(self):
         # Adicionar em S8
