@@ -1,2 +1,44 @@
+import data
+
 
 class TestUrbanRoutes:
+
+    def test_set_route(self):
+        # Adicionar em S8
+        print("Função para definir a rota")
+        pass
+
+    def test_select_plan(self):
+        # Adicionar em S8
+        print("Função para selecionar o plano")
+        pass
+
+    def test_fill_phone_number(self):
+        # Adicionar em S8
+        print("Função para preencher o número de telefone")
+        pass
+
+    def test_fill_card(self):
+        # Adicionar em S8
+        print("Função para adicionar o cartão")
+        pass
+
+    def test_comment_for_driver(self):
+        # Adicionar em S8
+        print("Função para escrever um comentário para o motorista")
+        pass
+
+    def test_order_blanket_and_handkerchiefs(self):
+        # Adicionar em S8
+        print("Função para pedir cobertor e lenços")
+        pass
+
+    def test_order_2_ice_creams(self):
+        # Adicionar em S8
+        print("Função para pedir 2 sorvetes")
+        pass
+
+    def test_car_search_model_appears(self):
+        # Adicionar em S8
+        print("Função para verificar se o modal de busca do carro aparece")
+        pass
