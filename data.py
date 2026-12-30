@@ -1,7 +1,7 @@
 # Arquivo com constantes
 
 # URL do servidor Urban Routes
-URBAN_ROUTES_URL = ''
+URBAN_ROUTES_URL = 'https://cnt-62195728-6995-4c5e-8801-cb73964ed53c.containerhub.tripleten-services.com/?lng=pt'
 
 # Dados usados nos testes
 ADDRESS_FROM = 'East 2nd Street, 601'
