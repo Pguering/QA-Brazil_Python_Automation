@@ -1,5 +1,8 @@
+from selenium import webdriver
+
 import data
 import helpers
+from pages import UrbanRoutesPage
 
 
 class TestUrbanRoutes:
@@ -12,43 +15,78 @@ class TestUrbanRoutes:
         else:
             print("Não foi possível conectar ao Urban Routes. Verifique se o servidor está ligado e ainda em execução.")
 
+        # não modifique, pois precisamos do registro adicional habilitado para recuperar o código de confirmação do telefone
+        from selenium.webdriver import DesiredCapabilities
+        capabilities = DesiredCapabilities.CHROME
+        capabilities["goog:loggingPrefs"] = {'performance': 'ALL'}
+        cls.driver = webdriver.Chrome()
+
     def test_set_route(self):
-        # Adicionar em S8
-        print("Função para definir a rota")
-        pass
+        self.driver.get(data.URBAN_ROUTES_URL)
+        page = UrbanRoutesPage(self.driver)
+        page.set_route(data.ADDRESS_FROM, data.ADDRESS_TO)
+        # Confirma os dois endereços
+        assert page.get_from() == data.ADDRESS_FROM
+        assert page.get_to() == data.ADDRESS_TO
 
     def test_select_plan(self):
-        # Adicionar em S8
-        print("Função para selecionar o plano")
-        pass
+        self.driver.get(data.URBAN_ROUTES_URL)
+        page = UrbanRoutesPage(self.driver)
+        page.set_route(data.ADDRESS_FROM, data.ADDRESS_TO)
+        page.select_comfort_plan()
+        assert page.get_selected_plan() == data.EXPECTED_PLAN
 
     def test_fill_phone_number(self):
-        # Adicionar em S8
-        print("Função para preencher o número de telefone")
-        pass
+        self.driver.get(data.URBAN_ROUTES_URL)
+        page = UrbanRoutesPage(self.driver)
+        page.set_route(data.ADDRESS_FROM, data.ADDRESS_TO)
+        page.select_comfort_plan()
+        page.fill_phone_number(data.PHONE_NUMBER)
+        assert page.get_phone_number() == data.PHONE_NUMBER
 
     def test_fill_card(self):
-        # Adicionar em S8
-        print("Função para adicionar o cartão")
-        pass
+        self.driver.get(data.URBAN_ROUTES_URL)
+        page = UrbanRoutesPage(self.driver)
+        page.set_route(data.ADDRESS_FROM, data.ADDRESS_TO)
+        page.select_comfort_plan()
+        page.fill_card(data.CARD_NUMBER, data.CARD_CODE)
+        # O método de pagamento muda de Dinheiro para Cartão
+        assert page.get_payment_method() == data.EXPECTED_PAYMENT_METHOD
 
     def test_comment_for_driver(self):
-        # Adicionar em S8
-        print("Função para escrever um comentário para o motorista")
-        pass
+        self.driver.get(data.URBAN_ROUTES_URL)
+        page = UrbanRoutesPage(self.driver)
+        page.set_route(data.ADDRESS_FROM, data.ADDRESS_TO)
+        page.select_comfort_plan()
+        page.write_comment(data.MESSAGE_FOR_DRIVER)
+        assert page.get_comment() == data.MESSAGE_FOR_DRIVER
 
     def test_order_blanket_and_handkerchiefs(self):
-        # Adicionar em S8
-        print("Função para pedir cobertor e lenços")
-        pass
+        self.driver.get(data.URBAN_ROUTES_URL)
+        page = UrbanRoutesPage(self.driver)
+        page.set_route(data.ADDRESS_FROM, data.ADDRESS_TO)
+        page.select_comfort_plan()
+        page.order_blanket_and_handkerchiefs()
+        assert page.is_blanket_selected()
 
     def test_order_2_ice_creams(self):
-        # Repete o pedido duas vezes, uma para cada sorvete
-        for i in range(2):
-            # Adicionar em S8
-            pass
+        self.driver.get(data.URBAN_ROUTES_URL)
+        page = UrbanRoutesPage(self.driver)
+        page.set_route(data.ADDRESS_FROM, data.ADDRESS_TO)
+        page.select_comfort_plan()
+        page.order_ice_creams(data.ICE_CREAM_QUANTITY)
+        assert page.get_ice_cream_quantity() == data.ICE_CREAM_QUANTITY
 
     def test_car_search_model_appears(self):
-        # Adicionar em S8
-        print("Função para verificar se o modal de busca do carro aparece")
-        pass
+        self.driver.get(data.URBAN_ROUTES_URL)
+        page = UrbanRoutesPage(self.driver)
+        page.set_route(data.ADDRESS_FROM, data.ADDRESS_TO)
+        page.select_comfort_plan()
+        page.write_comment(data.MESSAGE_FOR_DRIVER)
+        page.order_taxi()
+        # A janela de busca só aparece depois do pedido
+        assert page.get_order_title() == data.EXPECTED_ORDER_TITLE
+
+    @classmethod
+    def teardown_class(cls):
+        cls.driver.quit()
